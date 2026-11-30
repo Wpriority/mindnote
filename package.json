@@ -1,0 +1,34 @@
+{
+  "name": "mindnote",
+  "version": "0.6.0",
+  "private": true,
+  "description": "本地优先的 Markdown 笔记（Typora 核心功能起步）",
+  "author": "MindNote",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && node scripts/electron-run.mjs --dev\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/electron-run.mjs",
+    "preview": "vite preview",
+    "dist:win": "pnpm build && pnpm dlx electron-builder@26.18.0 --win --x64",
+    "dist:mac": "pnpm build && pnpm dlx electron-builder@26.18.0 --mac",
+    "dist:dir": "pnpm build && pnpm dlx electron-builder@26.18.0 --dir"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vditor": "3.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "concurrently": "^9.2.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "wait-on": "^9.0.0"
+  }
+}

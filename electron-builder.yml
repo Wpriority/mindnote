@@ -1,0 +1,58 @@
+appId: com.mindnote.app
+productName: MindNote
+copyright: Copyright © 2026 MindNote
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**
+  - electron/**
+  - package.json
+  - "!node_modules/**"
+
+asar: true
+compression: maximum
+npmRebuild: false
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: MindNote-${version}-win-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MindNote
+  artifactName: MindNote-${version}-win-${arch}-setup.${ext}
+
+portable:
+  artifactName: MindNote-${version}-win-${arch}-portable.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.productivity
+  identity: null
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: MindNote-${version}-mac-${arch}.${ext}
+
+dmg:
+  title: MindNote ${version}
