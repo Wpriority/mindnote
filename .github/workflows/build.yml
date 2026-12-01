@@ -24,7 +24,7 @@ jobs:
       - name: Install electron-builder (npm flat)
         run: npm install --no-save --no-package-lock --prefix .packager electron-builder@26.18.0
       - name: Package Windows
-        run: node .packager/node_modules/electron-builder/cli.js --win --x64
+        run: node .packager/node_modules/electron-builder/cli.js --win --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - run: node scripts/checksums.mjs
@@ -52,7 +52,7 @@ jobs:
       - name: Install electron-builder (npm flat)
         run: npm install --no-save --no-package-lock --prefix .packager electron-builder@26.18.0
       - name: Package macOS
-        run: node .packager/node_modules/electron-builder/cli.js --mac --x64 --arm64
+        run: node .packager/node_modules/electron-builder/cli.js --mac --x64 --arm64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - run: node scripts/checksums.mjs
