@@ -43,6 +43,8 @@ pnpm start        # 用打包产物启动 Electron
 - `node-linker=hoisted`（Windows 下避免 pnpm 符号链接 EBUSY）
 
 > `pnpm-workspace.yaml` 里声明了允许 `electron` / `esbuild` 执行构建脚本，并显式忽略 `electron-winstaller`。pnpm 10+ 默认阻止依赖的 postinstall，删掉这个文件会导致 CI 报 `ERR_PNPM_IGNORED_BUILDS`。
+>
+> GitHub Actions 里还额外传了 `--config.dangerouslyAllowAllBuilds=true` 作为兜底（依赖都是公开可信包），避免 pnpm 版本/工作区配置读取差异导致安装阶段失败。
 
 ## 快捷键
 
