@@ -207,6 +207,8 @@ CSC_IDENTITY_AUTO_DISCOVERY=false pnpm dlx electron-builder@26.18.0 --mac --x64 
 
 `.github/workflows/build.yml` 提供 Windows + macOS 双平台构建，推送 `v*` tag 或手动触发后，在 Actions 里下载 artifacts。
 
+> CI 里 electron-builder 通过 **npm** 装到 `.packager/`，而不是 `pnpm dlx`：pnpm 的虚拟目录/符号链接会让 Windows 上的 NSIS 找不到 `app-builder-lib/templates/nsis/include/allowOnlyOneInstallerInstance.nsh`。本地仍然可以用 `pnpm dlx`。
+
 > 仓库根目录就是本项目根目录；如果把它放进 monorepo 的 `mindnote/` 子目录，需要给 workflow 加回 `working-directory: mindnote` 和 `cache-dependency-path: mindnote/pnpm-lock.yaml`。
 
 ### 个人 / 朋友小范围分发

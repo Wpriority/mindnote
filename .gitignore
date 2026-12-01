@@ -5,6 +5,8 @@
 /.electron-cache/
 /.userdata/
 /.tmp/
+/.packager/
+/.npm-cache/
 /screenshot*.png
 *.log
 packaged-*.log
