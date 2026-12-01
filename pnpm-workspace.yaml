@@ -1,0 +1,9 @@
+# pnpm 10+ 默认阻止依赖的 install/postinstall 脚本。
+# electron 需要下载 Electron 二进制，esbuild 需要安装平台二进制；
+# electron-winstaller 只有 Squirrel 打包才用得到，当前用 NSIS，显式忽略。
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+
+ignoredBuiltDependencies:
+  - electron-winstaller

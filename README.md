@@ -42,6 +42,8 @@ pnpm start        # 用打包产物启动 Electron
 - `registry=https://registry.npmmirror.com`（国内镜像）
 - `node-linker=hoisted`（Windows 下避免 pnpm 符号链接 EBUSY）
 
+> `pnpm-workspace.yaml` 里声明了允许 `electron` / `esbuild` 执行构建脚本，并显式忽略 `electron-winstaller`。pnpm 10+ 默认阻止依赖的 postinstall，删掉这个文件会导致 CI 报 `ERR_PNPM_IGNORED_BUILDS`。
+
 ## 快捷键
 
 | 快捷键 | 功能 |
