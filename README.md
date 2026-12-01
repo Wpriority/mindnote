@@ -205,6 +205,37 @@ CSC_IDENTITY_AUTO_DISCOVERY=false pnpm dlx electron-builder@26.18.0 --mac --x64 
 
 > 仓库根目录就是本项目根目录；如果把它放进 monorepo 的 `mindnote/` 子目录，需要给 workflow 加回 `working-directory: mindnote` 和 `cache-dependency-path: mindnote/pnpm-lock.yaml`。
 
+### 个人 / 朋友小范围分发
+
+**不需要买代码签名证书。** 只有公开分发、用户量较大、或者不想让用户每次点警告时，才值得上证书。
+
+未签名会遇到的提示和处理：
+
+1. UAC「未知发布者」→ 点「是」
+2. SmartScreen「Windows 已保护你的电脑」→ 更多信息 → 仍要运行
+3. Defender 误报/隔离 → Windows 安全中心 → 保护历史记录 → 允许在设备上
+
+校验文件完整性（可选，但建议）：
+
+```powershell
+pnpm dist:checksums
+Get-FileHash .\release\MindNote-0.6.0-win-x64-setup.exe -Algorithm SHA256
+# 与 release\SHA256SUMS.txt 里的值对比
+```
+
+macOS：
+
+```bash
+cd release
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+> 校验值只能证明文件没有被改动/损坏，**不能绕过 SmartScreen，也不能替代代码签名**。如果通过聊天工具同时发文件+校验值，两者都可能被替换，校验的防篡改意义有限；把校验值发到另一个渠道（GitHub Release、个人主页）会更有意义。
+
+给朋友的三句话：
+
+> 这是未签名的小工具，Windows 会提示"未知发布者"或"已保护你的电脑"，点「更多信息 → 仍要运行」即可。安装包 SHA-256 在 `SHA256SUMS.txt` 里。数据都存在本地，不联网。
+
 ## 和 Typora 的差距（诚实版）
 
 | Typora 能力 | 当前状态 |

@@ -10,9 +10,10 @@
     "build": "tsc --noEmit && vite build",
     "start": "node scripts/electron-run.mjs",
     "preview": "vite preview",
-    "dist:win": "pnpm build && pnpm dlx electron-builder@26.18.0 --win --x64",
-    "dist:mac": "pnpm build && pnpm dlx electron-builder@26.18.0 --mac",
-    "dist:dir": "pnpm build && pnpm dlx electron-builder@26.18.0 --dir"
+    "dist:win": "pnpm build && pnpm dlx electron-builder@26.18.0 --win --x64 && node scripts/checksums.mjs",
+    "dist:mac": "pnpm build && pnpm dlx electron-builder@26.18.0 --mac && node scripts/checksums.mjs",
+    "dist:dir": "pnpm build && pnpm dlx electron-builder@26.18.0 --dir",
+    "dist:checksums": "node scripts/checksums.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
